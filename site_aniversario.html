@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🎉 Um dia especial, para uma pessoa especial 🎉</title>
+  <meta name="description" content="Convite online para festa de aniversário — confirme presença, veja local, programação e galeria." />
+  <style>
+    :root{--bg:#0b1020;--accent:#ff6b6b;--muted:#bfc7d6;--card:rgba(255,255,255,0.04);--glass:rgba(255,255,255,0.06)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0;background:var(--bg);color:#fff;overflow-x:hidden}
+    .container{max-width:1000px;margin:32px auto;padding:20px;position:relative;z-index:30}
+    header{display:flex;align-items:center;gap:20px}
+    .logo{width:84px;height:84px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#ffb199);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:28px;box-shadow:0 6px 20px rgba(255,107,107,0.16)}
+    h1{font-size:30px;text-align:center}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;margin-top:18px}
+    .card{background:var(--card);backdrop-filter:blur(6px);border-radius:14px;padding:18px;box-shadow:0 6px 24px rgba(0,0,0,0.6)}
+    .big-cta{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:12px 16px;border-radius:10px;border:0;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;color:var(--accent);border:2px solid rgba(255,107,107,0.12)}
+    .details{font-size:14px;color:var(--muted)}
+    .rsvp-form input,.rsvp-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);margin-top:8px;background:transparent;color:#fff}
+    .rsvp-grid{display:flex;flex-direction:column;gap:8px}
+    .schedule{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .event{padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+    .map{height:220px;border-radius:10px;overflow:hidden}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px}
+    footer{margin-top:24px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:880px){.hero{grid-template-columns:1fr;}.schedule{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.logo{width:64px;height:64px}}
+
+    /* ----------------- Ferris Wheel (Roda Gigante) ----------------- */
+    .scene{position:fixed;left:0;right:0;bottom:0;top:0;pointer-events:none;overflow:hidden;z-index:10}
+    .hills{position:absolute;left:0;right:0;bottom:0;height:220px;background:linear-gradient(180deg,#071029, #081427);filter:blur(6px);opacity:0.8}
+    .ferris-wrap{position:absolute;left:8%;bottom:40px;width:460px;height:460px;transform:translateY(20px);opacity:0.95}
+    .wheel{width:100%;height:100%;position:relative}
+    .wheel svg{width:100%;height:100%;display:block}
+    /* spin the wheel */
+    .wheel .wheel-rot{transform-origin:50% 50%;animation:spin 36s linear infinite}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    /* cabins counter-rotate so they stay upright */
+    .cab{transform-origin:0 0;animation:counterspin 36s linear infinite}
+    @keyframes counterspin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+
+    /* ----------------- Fireworks ----------------- */
+    .fw-layer{position:fixed;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:20}
+    .firework{position:absolute;mix-blend-mode:screen;filter:drop-shadow(0 6px 14px rgba(255,255,255,0.08))}
+    .spark{position:absolute;border-radius:50%;opacity:0}
+    @keyframes burst-move{0%{transform:translate(0,0) scale(0.2);opacity:1}60%{opacity:1}100%{transform:translate(var(--tx), var(--ty)) scale(0.9);opacity:0}}
+    @keyframes spark-glow{0%{box-shadow:0 0 0px rgba(255,255,255,0.9)}50%{box-shadow:0 0 10px rgba(255,255,255,0.5)}100%{box-shadow:0 0 0px rgba(255,255,255,0)}}
+
+    /* small twinkles */
+    .twinkle{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.9);opacity:0;transform:scale(0.6);animation:twinkle 1.4s ease-in-out infinite}
+    @keyframes twinkle{0%{opacity:0;transform:scale(0.5)}50%{opacity:1;transform:scale(1.1)}100%{opacity:0;transform:scale(0.5)}}
+
+    /* responsive tweaks */
+    @media(max-width:720px){.ferris-wrap{width:320px;height:320px;left:4%}}
+
+  </style>
+</head>
+<body>
+
+  <!-- Decorative animated background (Ferris wheel and fireworks) -->
+  <div class="scene" aria-hidden="true">
+    <div class="hills"></div>
+
+    <div class="ferris-wrap" role="img" aria-label="Roda gigante no fundo">
+      <div class="wheel" title="Roda gigante">
+        <!-- Simple stylized SVG Ferris wheel -->
+        <svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+          <g class="wheel-rot">
+            <circle cx="250" cy="250" r="160" stroke="rgba(255,255,255,0.12)" stroke-width="6" fill="none"/>
+            <!-- spokes -->
+            <g stroke="rgba(255,255,255,0.06)" stroke-width="4">
+              <line x1="250" y1="90" x2="250" y2="410"/>
+              <line x1="90" y1="250" x2="410" y2="250"/>
+              <line x1="130" y1="130" x2="370" y2="370"/>
+              <line x1="130" y1="370" x2="370" y2="130"/>
+            </g>
+            <!-- rim decorative -->
+              <circle cx="250" cy="250" r="168" stroke="rgba(255,255,255,0.03)" stroke-width="24" fill="none"/>
+
+            <!-- cabins (8) positioned around the rim -->
+			  <g transform="translate(250,250)">
+  <!-- 8 rects igualmente distribuídos -->
+  <g transform="rotate(0)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(0,255,255,0.9)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(0)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+
+  <g transform="rotate(45)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(255,0,255,0.9)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(45)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+
+  <g transform="rotate(90)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(90)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+
+  <g transform="rotate(135)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(255,255,0,0.9)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(135)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+
+  <g transform="rotate(180)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(150,211,255,100.100)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(180)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+
+  <g transform="rotate(225)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(255,0,100,0.9)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(225)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+
+  <g transform="rotate(270)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(255,0,0,0.9)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(270)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+
+  <g transform="rotate(315)">
+    <rect x="-14" y="-200" width="28" height="28" rx="6" fill="rgba(0,80,255,0.9)" opacity="0.95"/>
+  </g>
+        <g transform="rotate(315)">
+          <rect x="-14" y="-120" width="18" height="18" rx="6" fill="rgba(255,255,255,0.9)" opacity="0.95"/>
+        </g>
+</g>
+
+
+            </g>
+          <!-- central hub -->
+          <g><circle cx="250" cy="250" r="30" fill="rgba(255,255,255,0.12)"/></g>
+          
+        </svg>
+      </div>
+    </div>
+
+    <div class="fw-layer" id="fw-layer" aria-hidden="true"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="logo">BIA</div>
+      <div>
+        <h1>🎉 Um dia especial para uma pessoa especial 🎉</h1>
+      </div>
+    </header>
+
+    <main style="margin-top:20px; border-width: medium;" class="hero">
+      <section class="card">
+        <h2>Uma carta para Bia</h2>
+        <p>
+          Esse ano tive uma grande surpresa<br>
+          Esse ano tive uma grande surpresa<br>
+          Esse ano tive uma grande surpresa<br>   
+        <p>
+          Feliz aniverário meu amor!!!
+
+
+        <h3>Músicas desse ano</h3>
+        <a class="details" href="https://www.youtube.com/watch?v=Ubxu_OTfh5o">teste</a><br>
+        <p><a class="details" href="https://www.youtube.com/watch?v=Ubxu_OTfh5o">teste</a></p>
+        <a class="details" href="https://www.youtube.com/watch?v=Ubxu_OTfh5o">teste</a>
+
+
+      </section>
+       <hr style="margin:16px 0;border:none;border-top:1px solid rgba(255,255,255,0.04)">
+
+
+    </main>
+  </div>
+
+  <script>
+
+    // ------------------ Fireworks system ------------------
+    const fwLayer = document.getElementById('fw-layer');
+    const FW_COLORS = ['#ff6b6b','#ffd166','#90f7ec','#a29bfe','#ff9ff3','#ffd6a5'];
+
+    function createFirework(x, y){
+      const fw = document.createElement('div');
+      fw.className = 'firework';
+      fw.style.left = x + 'px';
+      fw.style.top = y + 'px';
+      const pieces = 14 + Math.floor(Math.random()*8);
+      for(let i=0;i<pieces;i++){
+        const s = document.createElement('div');
+        s.className = 'spark';
+        const angle = (i/pieces) * Math.PI*2 + (Math.random()-0.5)*0.3;
+        const dist = 60 + Math.random()*140;
+        const tx = Math.cos(angle)*dist;
+        const ty = Math.sin(angle)*dist;
+        s.style.setProperty('--tx', tx + 'px');
+        s.style.setProperty('--ty', ty + 'px');
+        const size = 4 + Math.random()*6;
+        s.style.width = size + 'px'; s.style.height = size + 'px';
+        const color = FW_COLORS[Math.floor(Math.random()*FW_COLORS.length)];
+        s.style.background = color;
+        s.style.left = '0px'; s.style.top='0px';
+        const delay = (Math.random()*0.2)+'s';
+        const dur = 900 + Math.floor(Math.random()*600);
+        s.style.animation = `burst-move ${dur}ms cubic-bezier(.2,.7,.1,1) ${delay} forwards, spark-glow ${Math.max(500,dur/1.5)}ms ease-in-out ${delay} forwards`;
+        fw.appendChild(s);
+      }
+      // add a brief twinkle center
+      const t = document.createElement('div'); t.className='twinkle'; t.style.left='-6px'; t.style.top='-6px'; fw.appendChild(t);
+      fwLayer.appendChild(fw);
+      // remove after animation
+      setTimeout(()=>{fw.remove();}, 1800);
+    }
+
+    // auto-launch periodic fireworks (can be toggled)
+    let fwInterval = setInterval(()=>{
+      const w = window.innerWidth; const h = window.innerHeight;
+      const x = 100 + Math.random()*(w-200);
+      const y = 60 + Math.random()*(h/2);
+      createFirework(x,y);
+    }, 1800);
+
+    // on click/tap create a burst at pointer
+    window.addEventListener('click', (e)=>{
+      createFirework(e.clientX, e.clientY);
+    });
+
+    // expose toggle function to stop/start automatic fireworks
+    window.toggleAutoFireworks = function(){
+      if(fwInterval){ clearInterval(fwInterval); fwInterval = null; } else {
+        fwInterval = setInterval(()=>{const x = 100 + Math.random()*(window.innerWidth-200); const y = 60 + Math.random()*(window.innerHeight/2); createFirework(x,y);}, 1800);
+      }
+    }
+
+  </script>
+</body>
+</html>
